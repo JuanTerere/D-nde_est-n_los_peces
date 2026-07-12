@@ -1,0 +1,8 @@
+<svg viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="800" fill="#0B1E3D"/>
+  <rect width="400" height="800" fill="url(#g2)"/>
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#123056"/><stop offset="1" stop-color="#081527"/>
+  </linearGradient></defs>
+  <ellipse cx="200" cy="770" rx="380" ry="55" fill="#0a1830"/>
+</svg>

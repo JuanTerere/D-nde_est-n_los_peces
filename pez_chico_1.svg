@@ -1,0 +1,11 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="115" rx="70" ry="62" fill="#C68B59"/>
+  <path d="M35 90 L165 90 M35 105 L165 105 M35 120 L165 120 M35 135 L165 135 M50 55 L50 175 M75 50 L75 178 M100 48 L100 180 M125 50 L125 178 M150 55 L150 175" stroke="#a9713f" stroke-width="2.5" opacity="0.45" fill="none" clip-path="url(#netclip2)"/>
+  <defs><clipPath id="netclip2"><ellipse cx="100" cy="115" rx="70" ry="62"/></clipPath></defs>
+  <circle cx="78" cy="103" r="12" fill="#fff"/>
+  <circle cx="122" cy="103" r="12" fill="#fff"/>
+  <circle cx="82" cy="100" r="6" fill="#0B1E3D"/>
+  <circle cx="118" cy="100" r="6" fill="#0B1E3D"/>
+  <path d="M80 140 Q100 132 120 140" stroke="#0B1E3D" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="152" y="60" font-family="Baloo 2, sans-serif" font-size="42" fill="#FDE68A" stroke="#0B1E3D" stroke-width="1.5">?</text>
+</svg>

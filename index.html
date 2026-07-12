@@ -1,0 +1,115 @@
+/**
+ * config.js
+ * -----------------------------------------------------------------------
+ * Punto ÚNICO de configuración del libro.
+ * Para agregar una página nueva en el futuro, alcanza con agregar un
+ * objeto nuevo al array SCENES. Ningún otro archivo necesita cambiar.
+ *
+ * IMPORTANTE SOBRE LOS MARCADORES:
+ * MindAR no soporta tener varios archivos .mind corriendo al mismo
+ * tiempo dentro de una sola escena AR. El flujo correcto (y el que usa
+ * este proyecto) es compilar TODAS las imágenes de página juntas, de
+ * una sola vez, con la herramienta gratuita:
+ *   https://hiukim.github.io/mind-ar-js-doc/tools/compile
+ * Eso genera UN solo archivo (MARKER_FILE, más abajo) que contiene
+ * todos los marcadores. Cada imagen que subís a esa herramienta recibe
+ * un índice (targetIndex) según el orden en que la subiste: la primera
+ * imagen es 0, la segunda 1, y así. Ese índice es lo que conecta cada
+ * escena con su página impresa real (ver README.md, sección "Marcadores").
+ *
+ * type : "escape"  -> los peces se escapan al tocarlos, sin puntos
+ *        "quiz"    -> pregunta de opción múltiple que bloquea el avance
+ *        "game"    -> mini-juego de pesca con puntaje y tiempo
+ * -----------------------------------------------------------------------
+ */
+
+// Ruta al único archivo .mind compilado que contiene TODOS los marcadores.
+const MARKER_FILE = "assets/markers/libro.mind";
+
+const SCENES = [
+  {
+    id: "pagina1",
+    targetIndex: 0,
+    type: "escape",
+    background: "assets/img/bg_noche_1.svg",
+    ambiance: "night",
+    fishCount: 2,
+    trashSprites: ["botella", "zapato", "lata"],
+    message: "Redi busca peces entre la basura del mar de noche...",
+  },
+  {
+    id: "pagina2",
+    targetIndex: 1,
+    type: "escape",
+    background: "assets/img/bg_noche_2.svg",
+    ambiance: "night",
+    fishCount: 1,
+    trashSprites: ["neumatico", "lata"],
+    message: "Muy pocos peces esta noche...",
+  },
+  {
+    id: "pagina3",
+    targetIndex: 2,
+    type: "escape",
+    background: "assets/img/bg_noche_3.svg",
+    ambiance: "night",
+    fishCount: 1,
+    trashSprites: ["botella", "zapato"],
+    message: "Los peces siguen escapando...",
+  },
+  {
+    id: "pagina4",
+    targetIndex: 3,
+    type: "quiz",
+    background: "assets/img/bg_dia_amanecer.svg",
+    ambiance: "dawn",
+    question: "¿Por qué debería tirar las redes?",
+    options: [
+      { text: "Porque el viento es favorable", correct: false },
+      { text: "Porque ya renovamos nuestra fuerza", correct: false },
+      { text: "Porque Jesús lo dijo", correct: true },
+    ],
+    unlocks: "pagina5",
+  },
+  {
+    id: "pagina5",
+    targetIndex: 4,
+    type: "game",
+    background: "assets/img/bg_dia_mar.svg",
+    ambiance: "day",
+    duration: 20, // segundos de juego
+    fishTypes: [
+      { size: "small", points: 10, speed: 1.4, spriteBase: "pez_chico" },
+      { size: "medium", points: 20, speed: 1.0, spriteBase: "pez_mediano" },
+      { size: "large", points: 30, speed: 0.7, spriteBase: "pez_grande" },
+    ],
+    spawnIntervalMs: 900,
+    maxFishOnScreen: 6,
+  },
+];
+
+/**
+ * Devuelve la configuración de una escena a partir de su id.
+ */
+function getSceneConfig(sceneId) {
+  return SCENES.find((s) => s.id === sceneId) || null;
+}
+
+/**
+ * Devuelve el índice de una escena dentro del array (útil para
+ * saber cuál es "la siguiente" en el flujo lineal del libro).
+ */
+function getSceneIndex(sceneId) {
+  return SCENES.findIndex((s) => s.id === sceneId);
+}
+
+/**
+ * Devuelve la escena que corresponde a un targetIndex detectado por
+ * MindAR (0, 1, 2...). Es el puente entre el evento crudo de la
+ * cámara y la configuración de la página.
+ */
+function getSceneByTargetIndex(targetIndex) {
+  return SCENES.find((s) => s.targetIndex === targetIndex) || null;
+}
+
+export { SCENES, MARKER_FILE, getSceneConfig, getSceneIndex, getSceneByTargetIndex };
